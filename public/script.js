@@ -1,7 +1,7 @@
 // Audio data structure
 const audioGroups = [];
 
-//This allows you to map ratings back to specific audio files for analysis.- `similarity`: Similarity rating (1-5)- `natural`: Naturalness rating (1-5)- `audioId`: Identifier for each test audio (e.g., "test1_1")After completing all 30 screens, users can download results as a JSON file containing:## Results```    └── ...    ├── test2_1.mp3    ├── test1_4.mp3    ├── test1_3.mp3    ├── test1_2.mp3    ├── test1_1.mp3    ├── original30.mp3    ├── ...    ├── original2.mp3    ├── original1.mp3└── audio/├── README.md├── script.js├── style.css├── index.htmlmos_test/```## File Structure- Results are saved with audio IDs for analysis- Test audios are randomized within each group  - Similarity (how close to the original): 1-5 scale  - Naturalness (how human-like the audio sounds): 1-5 scale- Users rate 4 test audio samples on two criteria:- Each screen presents one original audio sample## How It Works3. Open your browser and navigate to `http://localhost:8000`   ```   python -m http.server 8000   ```bash2. Start a local web server (required for audio files to load):   - Test audios: `test1_1.mp3`, `test1_2.mp3`, `test1_3.mp3`, `test1_4.mp3` for original1, and so on up to `test30_4.mp3`   - Original audios: `original1.mp3` through `original30.mp3`1. Place your audio files in the `audio/` directory following this naming convention:## SetupA web-based Mean Opinion Score (MOS) test for evaluating audio quality.
+// Initialize audioGroups with default structure
 for (let i = 1; i <= 30; i++) {
     const tests = [];
     for (let j = 1; j <= 4; j++) {
